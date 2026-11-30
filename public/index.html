@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chat with a personal assistant and find activities around Villanova.">
+  <title>Villanova Personal Agent</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="identity"><span class="mark" aria-hidden="true">✦</span><h1>Villanova Personal Agent</h1></div>
+    <nav aria-label="Connected calendars">
+      <a id="campus-link" target="_blank" rel="noopener noreferrer">Villanova calendar</a>
+      <a id="personal-link" target="_blank" rel="noopener noreferrer">Personal calendar</a>
+    </nav>
+  </header>
+  <main class="workspace">
+    <section class="conversation" aria-label="Conversation">
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <h2>What would you like to do?</h2>
+          <p>Chat, or find activities near Villanova that fit your calendar.</p>
+          <div class="suggestions">
+            <button type="button">Find activities this weekend near Villanova</button>
+            <button type="button">What can you help me with?</button>
+          </div>
+        </div>
+      </div>
+      <form id="composer" class="composer">
+        <label for="message" class="sr-only">Message the agent</label>
+        <textarea id="message" placeholder="Ask me anything…" rows="2" maxlength="2000" required></textarea>
+        <button class="primary" id="send" type="submit">Send</button>
+      </form>
+    </section>
+    <aside class="activity" aria-labelledby="trace-title">
+      <h2 id="trace-title">Tool activity</h2>
+      <p id="trace-empty">Tool calls and their results will appear here.</p>
+      <ol id="trace"></ol>
+    </aside>
+  </main>
+</body>
+</html>
